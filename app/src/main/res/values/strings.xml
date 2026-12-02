@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">JARVIS VIP 2.0</string>
+    <string name="accessibility_service_label">JARVIS VIP 2.0 Navigation Assist</string>
+    <string name="accessibility_service_description">Allows JARVIS VIP 2.0 to execute user-confirmed global navigation actions such as Home, Back, Recents, Notifications, and Screenshot. No screen content or keystrokes are read or stored.</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_automation">Automate</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="cd_jarvis_orb">JARVIS AI Voice Core Orb</string>
+    <string name="cd_hero_banner">JARVIS VIP 2.0 futuristic neural backdrop</string>
+    <string name="cd_mic_button">Activate bilingual voice command</string>
+    <string name="cd_send_button">Send message to JARVIS</string>
+    <string name="cd_camera_button">Capture photo for Gemini Vision analysis</string>
+    <string name="cd_replay_voice">Speak response aloud</string>
+    <string name="confirm_action_title">Security Confirmation Required</string>
+    <string name="confirm_action_approve">Confirm &amp; Execute</string>
+    <string name="confirm_action_cancel">Cancel</string>
+</resources>

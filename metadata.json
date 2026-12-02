@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS VIP 2.0",
+  "description": "Futuristic bilingual Hindi and English AI voice assistant and Android automation hub powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

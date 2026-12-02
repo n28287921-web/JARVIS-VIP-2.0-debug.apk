@@ -1,0 +1,75 @@
+name: JARVIS VIP 2.0 Android APK & Source Builder
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Validate, Test & Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Ensure debug keystore exists for debug signing
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -alias androiddebugkey -storepass android -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Validate & Run Unit Tests
+        run: |
+          mkdir -p build-reports
+          gradle :app:testDebugUnitTest --stacktrace | tee build-reports/unit-test.log
+
+      - name: Build Debug APK
+        run: |
+          gradle :app:assembleDebug --stacktrace | tee build-reports/gradle-build.log
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/JARVIS-VIP-2.0-debug.apk
+
+      - name: Package Clean Source ZIP
+        run: |
+          zip -r dist/JARVIS-VIP-2.0-source.zip . \
+            -x ".git/*" ".gradle/*" "app/build/*" "build/*" "dist/*" "*.keystore*"
+
+      - name: Upload JARVIS VIP 2.0 Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-VIP-2.0-debug-apk
+          path: dist/JARVIS-VIP-2.0-debug.apk
+
+      - name: Upload JARVIS VIP 2.0 Source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-VIP-2.0-source-zip
+          path: dist/JARVIS-VIP-2.0-source.zip
+
+      - name: Upload Build Logs & Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-build-logs
+          path: |
+            build-reports/
+            app/build/reports/
